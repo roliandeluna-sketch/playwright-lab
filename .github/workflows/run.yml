@@ -1,0 +1,25 @@
+name: Playwright Multi Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install Playwright
+        run: npm install playwright
+
+      - name: Install browsers
+        run: npx playwright install
+
+      - name: Run script
+        run: node multi-users.js
